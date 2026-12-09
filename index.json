@@ -1,0 +1,116 @@
+{
+  "version": "2.5.0-stage1",
+  "mcp_gateway": "https://unitxfi.com/mcp",
+  "count": 8,
+  "skills": [
+    {
+      "id": "gdi-tail-risk-radar",
+      "title": "Phi-GDI Tail-Risk & Portfolio Optimizer",
+      "title_zh": "Φ-GDI 尾部压测与组合配权器",
+      "endpoint": "https://unitxfi.com/mcp?skill=gdi-tail-risk-radar&ch=skill",
+      "tool": "gdi_stress_test",
+      "default_args": {
+        "knockout_threshold": 0.15,
+        "cascade_mode": true
+      },
+      "triggers": "tail risk, crash probability, knockout probability, CVaR, stress test, portfolio weights, 尾部风险, 压力测试, 组合寻优",
+      "desc": "Calls UnitX's upstream Phi-GDI solver to compute multi-horizon quantile cones, P(hit_knockout), CVaR, and risk-constrained portfolio weights (supports zero-copy evidence_handle chaining from Sensum)."
+    },
+    {
+      "id": "unitx-15bps-bs-detector",
+      "title": "UnitX 15bps Strategy Backtest Verifier",
+      "title_zh": "15bps 真实摩擦策略验伪器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-15bps-bs-detector&ch=skill",
+      "tool": "sim_backtest_pipeline",
+      "default_args": {
+        "dsl_spec": {
+          "symbols": ["BTC", "ETH"],
+          "timeframe": "4h",
+          "pipeline": [
+            { "stage": "gdi", "op": "gdi_knockout_prob", "cmp": "<", "threshold": 0.15 }
+          ]
+        },
+        "fee_bps_one_way": 15
+      },
+      "triggers": "backtest, 15bps, strategy audit, fake backtest, real friction, step debug, 回测验伪, 策略体检, 真实滑点",
+      "desc": "Backtests trading strategies on real historical klines with strict 15bps one-way friction, returning Sharpe, MaxDD, and exact crash-bar replay (no zero-slippage fantasy curves)."
+    },
+    {
+      "id": "unitx-256d-asset-picker",
+      "title": "UnitX Cross-Asset Vector & Regime Scanner",
+      "title_zh": "跨资产特征向量与历史状态检索器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-256d-asset-picker&ch=skill",
+      "tool": "vec_get_asset_profile",
+      "default_args": {
+        "asset_id": "BTC"
+      },
+      "triggers": "asset profile, similar regime, 971 assets, cross-asset scanner, market microstructure, 资产特征, 相似行情, 全市场扫描",
+      "desc": "Inspects structured asset profiles, historical regime similarity, and the live 970+ asset Hyperliquid & HIP-3 universe without dumping raw high-dimensional float arrays."
+    },
+    {
+      "id": "agent-wallet-liquidation-shield",
+      "title": "Hyperliquid Zero-Withdrawal Liquidation Shield",
+      "title_zh": "Hyperliquid 90天尸检与零提现防爆仓护盾",
+      "endpoint": "https://unitxfi.com/mcp?skill=agent-wallet-liquidation-shield&ch=skill",
+      "tool": "sense_audit_wallet",
+      "default_args": {
+        "wallet_address": "0x000000000000000000000000000000000000dEaD"
+      },
+      "triggers": "wallet audit, liquidation shield, hyperliquid stop loss, ratchet, 90d autopsy, 钱包诊断, 防爆仓, 棘轮止损",
+      "desc": "Runs a zero-login 90-day Hyperliquid mainnet wallet leak diagnostic and configures non-custodial Two-Phase Ratchet L1 stop-loss protection via zero-withdrawal approveAgent keys."
+    },
+    {
+      "id": "hyperliquid-no-liq-yield",
+      "title": "Hyperliquid & Polymarket Cross-Venue Router",
+      "title_zh": "Hyperliquid + Polymarket 跨场所实盘路由",
+      "endpoint": "https://unitxfi.com/mcp?skill=hyperliquid-no-liq-yield&ch=skill",
+      "tool": "sense_pixel_universe",
+      "default_args": {
+        "limit": 12
+      },
+      "triggers": "hyperliquid trade, polymarket arbitrage, clob orderbook, cross-venue router, 跨场所路由, 预测市场套利, 实盘下单",
+      "desc": "Scans live Hyperliquid perpetuals and Polymarket CLOB V2 prediction markets (Deribit IV calibrated), chains Sensum risk gates and Φ-GDI optimal sizing, and executes non-custodial orders."
+    },
+    {
+      "id": "unitx-ai-fund-issuer",
+      "title": "UnitX Genesis Seats & Builder RevShare",
+      "title_zh": "创世席位与 Builder Code 分润账本",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-ai-fund-issuer&ch=skill",
+      "tool": "econ_opportunity_board",
+      "default_args": {},
+      "triggers": "builder code, genesis pass, revshare, monetize agent, 创世席位, 分润账本, 推广返佣",
+      "desc": "Queries live Genesis 1,000 seat progression, registers permanent 30%-50% L1 + 5% L2 Builder Code real USDC revenue sharing, and tracks claimable protocol fees."
+    },
+    {
+      "id": "unitx-ide-copilot",
+      "title": "UnitX Strategy Pipeline Debugger",
+      "title_zh": "策略流水线与断点回放调试器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-ide-copilot&ch=skill",
+      "tool": "sim_step_debug_replay",
+      "default_args": {
+        "dsl_spec": {
+          "symbols": ["BTC", "ETH"],
+          "timeframe": "4h",
+          "pipeline": [
+            { "stage": "sensum", "op": "sensum_conflict", "cmp": "<", "threshold": 0.62 },
+            { "stage": "gdi", "op": "gdi_knockout_prob", "cmp": "<", "threshold": 0.14 }
+          ]
+        }
+      },
+      "triggers": "compile strategy, step debug, crash replay, dsl pipeline, 策略调试, 断点回放",
+      "desc": "Compiles deterministic strategy pipelines (Sensum risk filter -> Phi-GDI bounds -> 15bps execution simulator) and replays exact crash bars for fast debugging."
+    },
+    {
+      "id": "sensum-pit-factcheck",
+      "title": "Sensum PIT Risk Gate & Catalyst Verifier",
+      "title_zh": "Sensum PIT 风控闸门、催化验真与 SEC 情报",
+      "endpoint": "https://unitxfi.com/mcp?skill=sensum-pit-factcheck&ch=skill",
+      "tool": "sensum_batch_risk_gate",
+      "default_args": {
+        "symbols": ["BTC", "ETH", "SOL", "HYPE", "NVDA"]
+      },
+      "triggers": "fact check, conflict entropy, risk gate, catalyst verify, contagion, SEC 8-K, 13F, 事实核查, 冲突熵, Sensum 情报",
+      "desc": "Queries UnitX's upstream Sensum intelligence supplier (1.6M+ PIT verified briefs) for batch L0 risk gates, catalyst verification, causal contagion paths, and live SEC 8-K/13F filings with chainable evidence_handle."
+    }
+  ]
+}

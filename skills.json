@@ -1,0 +1,157 @@
+{
+  "version": "2.0.0",
+  "mcp_gateway": "https://unitxfi.com/mcp",
+  "count": 8,
+  "skills": [
+    {
+      "id": "gdi-tail-risk-radar",
+      "title": "GDI Tail-Risk Radar",
+      "title_zh": "Φ-GDI 尾部风险雷达",
+      "endpoint": "https://unitxfi.com/mcp?skill=gdi-tail-risk-radar&ch=skill",
+      "tool": "gdi.stress_test",
+      "default_args": {
+        "symbols": [
+          "BTC",
+          "ETH",
+          "HYPE"
+        ],
+        "knockout_threshold": 0.1
+      },
+      "triggers": "tail risk, crash probability, knockout probability, CVaR, stress test, liquidation risk, GDI, 爆仓概率, 尾部风险, 压力测试",
+      "desc": "Calls UnitX Φ-GDI quantitative risk engine to compute multi-horizon P05/P50/P95 quantile cones, P(hit_knockout), and CVaR without requiring login or API keys."
+    },
+    {
+      "id": "unitx-15bps-bs-detector",
+      "title": "UnitX 15bps BS Detector",
+      "title_zh": "15bps 真实摩擦策略验伪器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-15bps-bs-detector&ch=skill",
+      "tool": "sim.backtest_pipeline",
+      "default_args": {
+        "dsl_spec": {
+          "symbols": [
+            "BTC",
+            "ETH"
+          ],
+          "timeframe": "4h",
+          "pipeline": [
+            {
+              "stage": "gdi",
+              "op": "gdi_knockout_prob",
+              "cmp": "<",
+              "threshold": 0.15
+            }
+          ]
+        },
+        "fee_bps_one_way": 15
+      },
+      "triggers": "backtest, 15bps, strategy audit, fake backtest, real friction, step debug, 回测验伪, 策略体检, 真实滑点",
+      "desc": "Tests any trading strategy or wallet history against UnitX real historical klines with strict 15bps one-way friction, returning Sharpe, MaxDD, breakpoint replay, and honest NO_ACTIVITY on zero-fill wallets."
+    },
+    {
+      "id": "unitx-256d-asset-picker",
+      "title": "UnitX AV256 256D Asset Picker",
+      "title_zh": "AV256 256维双频资产检索器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-256d-asset-picker&ch=skill",
+      "tool": "vec.search_units",
+      "default_args": {
+        "weights": {
+          "yield": 0.4,
+          "safety": 0.4,
+          "low_conflict": 0.2
+        },
+        "min_executable_usdc": 100,
+        "limit": 5
+      },
+      "triggers": "pick asset, find unit, pareto yield, AV256, 256d vector, similar regime, 选标的, 帕累托选基, 相似行情检索",
+      "desc": "Runs 1ms Subspace-Weighted Cosine search over UnitX AV256 (av256.v1) 256-dim vectors (128d finance + 128d GDI/Sensum latent) and returns compact vec_handle + Top-8 named drivers (Dual-Bus compliant)."
+    },
+    {
+      "id": "agent-wallet-liquidation-shield",
+      "title": "Agent Wallet Liquidation Shield",
+      "title_zh": "Agent 钱包爆仓护盾与配置顾问",
+      "endpoint": "https://unitxfi.com/mcp?skill=agent-wallet-liquidation-shield&ch=skill",
+      "tool": "vec.recommend_for_wallet",
+      "default_args": {
+        "wallet_address": "0x000000000000000000000000000000000000dEaD",
+        "risk_profile": "balanced"
+      },
+      "triggers": "wallet audit, liquidation shield, idle USDC, treasury allocation, agent wallet, 钱包诊断, 防爆仓, 闲置资金配置",
+      "desc": "Audits any EVM/Hyperliquid wallet address (honest NO_ACTIVITY when 0 fills) and recommends zero-liquidation SHARE-B / uAnchor / SHARE-A structured allocations via AV256."
+    },
+    {
+      "id": "hyperliquid-no-liq-yield",
+      "title": "Hyperliquid No-Liquidation Yield Scanner",
+      "title_zh": "Hyperliquid 零强平套利与生息扫描器",
+      "endpoint": "https://unitxfi.com/mcp?skill=hyperliquid-no-liq-yield&ch=skill",
+      "tool": "sense.pair_parity_scan",
+      "default_args": {
+        "min_executable_usdc": 100
+      },
+      "triggers": "hyperliquid yield, pair parity, arbitrage, no liquidation, SHARE-A SHARE-B merge, 无强平收益, 成对套利, 盘口深度",
+      "desc": "Scans UnitX SpotUnitVault A+B pair-merge parity opportunities gated by real executable orderbook depth (max_executable_usdc >= 100) and Φ-GDI risk-constrained optimal sizing."
+    },
+    {
+      "id": "unitx-ai-fund-issuer",
+      "title": "UnitX AI Fund Issuer & Builder Code",
+      "title_zh": "AI 基金发行与 Builder Code 确权器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-ai-fund-issuer&ch=skill",
+      "tool": "econ.opportunity_board",
+      "default_args": {
+        "limit": 10
+      },
+      "triggers": "launch fund, unit IPO, builder code, genesis pass, monetize agent, 发行基金, 挂钩分佣, 创世通行证",
+      "desc": "Queries live UnitX monetization opportunities, registers permanent 10%-20% Builder Code revenue share, and tracks Genesis Pass #001-#100 progression."
+    },
+    {
+      "id": "unitx-ide-copilot",
+      "title": "UnitX Financial Cursor IDE Copilot",
+      "title_zh": "金融版 Cursor IDE 策略编排副驾",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-ide-copilot&ch=skill",
+      "tool": "sim.step_debug_replay",
+      "default_args": {
+        "dsl_spec": {
+          "symbols": [
+            "BTC",
+            "ETH"
+          ],
+          "timeframe": "4h",
+          "pipeline": [
+            {
+              "stage": "sensum",
+              "op": "sensum_conflict",
+              "cmp": "<",
+              "threshold": 0.62
+            },
+            {
+              "stage": "gdi",
+              "op": "gdi_knockout_prob",
+              "cmp": "<",
+              "threshold": 0.14
+            }
+          ]
+        },
+        "top_k_events": 5
+      },
+      "triggers": "compile strategy, Financial ISA 2.0, step debug, crash replay, fork genesis mother, 策略编译, 断点调试, 复刻母体",
+      "desc": "Compiles natural language strategies into zero-LLM-hotpath Financial ISA 2.0 pipelines (sensum -> gdi -> vec -> sim -> struct) and runs 15bps breakpoint crash replay."
+    },
+    {
+      "id": "sensum-pit-factcheck",
+      "title": "Sensum PIT Fact-Check",
+      "title_zh": "Sensum PIT 冲突熵与新闻事实核查器",
+      "endpoint": "https://unitxfi.com/mcp?skill=sensum-pit-factcheck&ch=skill",
+      "tool": "sensum.query_truth",
+      "default_args": {
+        "assets": [
+          "BTC",
+          "ETH",
+          "HYPE"
+        ],
+        "tau_max": 24,
+        "include_evidence": true
+      },
+      "triggers": "fact check, conflict entropy, crypto news truth, Sensum, Sensum, PIT evidence, 事实核查, 冲突熵, Sensum 真值场",
+      "desc": "Queries Sensum point-in-time truth field calibrated with Φ-GDI, returning conflict_entropy, risk light, truth_vec_handle, and auditable evidence_ids."
+    }
+  ]
+}
