@@ -1,157 +1,73 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "mcp_gateway": "https://unitxfi.com/mcp",
-  "count": 8,
+  "install_cli": "npx skills add unitxfi/unitx-skills",
+  "count": 5,
   "skills": [
     {
-      "id": "gdi-tail-risk-radar",
-      "title": "GDI Tail-Risk Radar",
-      "title_zh": "Φ-GDI 尾部风险雷达",
-      "endpoint": "https://unitxfi.com/mcp?skill=gdi-tail-risk-radar&ch=skill",
-      "tool": "gdi.stress_test",
+      "id": "unitx-hyperliquid-liquidation-shield",
+      "title": "Hyperliquid 6D Wallet Audit & 24/7 Liquidation Shield",
+      "title_zh": "Hyperliquid 钱包亏损体检与两阶段保本棘轮防爆仓护盾",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-hyperliquid-liquidation-shield&ch=skill",
+      "tool": "sense_audit_wallet",
       "default_args": {
+        "wallet_address": "0x000000000000000000000000000000000000dEaD"
+      },
+      "triggers": "hyperliquid, liquidation shield, wallet audit, PnL leak, trailing stop, breakeven ratchet, overnight wick protection, approveAgent, 合约防爆仓, 保本棘轮, 钱包亏损体检, 自动盯盘止损",
+      "desc": "Runs a zero-login 90-day 6D wallet leak diagnostic for any 0x Hyperliquid address, simulates liquidation cushion, and configures 24/7 two-phase breakeven profit-ratchet L1 stop-losses via zero-withdrawal approveAgent keys."
+    },
+    {
+      "id": "unitx-crypto-strategy-backtester",
+      "title": "15bps Real-Friction Crypto Strategy Backtester & Crash Debugger",
+      "title_zh": "15bps 真实滑点量化回测与历史暴跌插针断点调试器",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-crypto-strategy-backtester&ch=skill",
+      "tool": "simulate_backtest_policy",
+      "default_args": {
+        "preset_id": "trend_ratchet",
         "symbols": [
           "BTC",
-          "ETH",
-          "HYPE"
+          "ETH"
         ],
-        "knockout_threshold": 0.1
+        "timeframe": "4h"
       },
-      "triggers": "tail risk, crash probability, knockout probability, CVaR, stress test, liquidation risk, GDI, 爆仓概率, 尾部风险, 压力测试",
-      "desc": "Calls UnitX Φ-GDI quantitative risk engine to compute multi-horizon P05/P50/P95 quantile cones, P(hit_knockout), and CVaR without requiring login or API keys."
+      "triggers": "crypto backtest, 15bps slippage, strategy verification, Sharpe ratio, MaxDD, crash replay, tail risk, CVaR, AI trading bot test, 量化回测, AI 交易脚本验真, 真实滑点回测, 暴跌插针压测",
+      "desc": "Backtests and stress-tests crypto or AI-written trading strategies under mandatory >=15bps real slippage/fee friction, pinpoints exact crash-bar failures, and computes Phi-GDI CVaR(95%) tail-knockout probabilities."
     },
     {
-      "id": "unitx-15bps-bs-detector",
-      "title": "UnitX 15bps BS Detector",
-      "title_zh": "15bps 真实摩擦策略验伪器",
-      "endpoint": "https://unitxfi.com/mcp?skill=unitx-15bps-bs-detector&ch=skill",
-      "tool": "sim.backtest_pipeline",
+      "id": "unitx-polymarket-ev-radar",
+      "title": "Polymarket CLOB V2 Dislocation Radar, Kelly EV & Brier Auditor",
+      "title_zh": "Polymarket CLOB V2 预测市场错价雷达、凯利算仓与真伪核查",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-polymarket-ev-radar&ch=skill",
+      "tool": "poly_scan_radar",
       "default_args": {
-        "dsl_spec": {
-          "symbols": [
-            "BTC",
-            "ETH"
-          ],
-          "timeframe": "4h",
-          "pipeline": [
-            {
-              "stage": "gdi",
-              "op": "gdi_knockout_prob",
-              "cmp": "<",
-              "threshold": 0.15
-            }
-          ]
-        },
-        "fee_bps_one_way": 15
+        "bankroll_usd": 5000
       },
-      "triggers": "backtest, 15bps, strategy audit, fake backtest, real friction, step debug, 回测验伪, 策略体检, 真实滑点",
-      "desc": "Tests any trading strategy or wallet history against UnitX real historical klines with strict 15bps one-way friction, returning Sharpe, MaxDD, breakpoint replay, and honest NO_ACTIVITY on zero-fill wallets."
+      "triggers": "polymarket, prediction market arbitrage, CLOB V2 orderbook, Black-Scholes N(d2), Kelly sizing, parlay combo correlation, Brier score, catalyst fact-check, Polymarket 套利, 预测市场错价扫描, 凯利公式算仓, 事件真伪核查",
+      "desc": "Scans live Polymarket CLOB V2 L2 orderbooks for mispriced events against option-implied N(d2) fair probabilities, audits multi-leg combo correlation traps, fact-checks breaking news with Sensum PIT evidence, and prepares non-custodial Polygon EIP-712 orders."
     },
     {
-      "id": "unitx-256d-asset-picker",
-      "title": "UnitX AV256 256D Asset Picker",
-      "title_zh": "AV256 256维双频资产检索器",
-      "endpoint": "https://unitxfi.com/mcp?skill=unitx-256d-asset-picker&ch=skill",
-      "tool": "vec.search_units",
+      "id": "unitx-cross-market-alpha-cockpit",
+      "title": "Cross-Market 970+ Asset Alpha Scanner, Base B20 Stocks & Cockpit",
+      "title_zh": "跨市场 970+ 资产扫描、对冲净收益、Base 链上美股组合与免插件驾驶舱",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-cross-market-alpha-cockpit&ch=skill",
+      "tool": "sense_pixel_universe",
       "default_args": {
-        "weights": {
-          "yield": 0.4,
-          "safety": 0.4,
-          "low_conflict": 0.2
-        },
-        "min_executable_usdc": 100,
-        "limit": 5
+        "zone": "ALL",
+        "lens": "selection",
+        "limit": 15
       },
-      "triggers": "pick asset, find unit, pareto yield, AV256, 256d vector, similar regime, 选标的, 帕累托选基, 相似行情检索",
-      "desc": "Runs 1ms Subspace-Weighted Cosine search over UnitX AV256 (av256.v1) 256-dim vectors (128d finance + 128d GDI/Sensum latent) and returns compact vec_handle + Top-8 named drivers (Dual-Bus compliant)."
+      "triggers": "cross-market alpha, hedged DeFi net yield, Aave Morpho Pendle perp hedge, Base tokenized US stocks, NVDAc TSLAc AAPLc, SEC 8-K 13F, UnitX Cockpit, headless wallet Magic Link, 跨市场选品, 真实净收益对冲, 链上美股组合, 驾驶舱免插件直登",
+      "desc": "Synthesizes opportunities across 970+ Hyperliquid perps, Base 0bps spot & B20 programmable US stocks (NVDAc/TSLAc/AAPLc), Polymarket edges, and perp-hedged DeFi yield, launching the interactive UnitX Cockpit or 180s gasless headless-wallet Magic Link."
     },
     {
-      "id": "agent-wallet-liquidation-shield",
-      "title": "Agent Wallet Liquidation Shield",
-      "title_zh": "Agent 钱包爆仓护盾与配置顾问",
-      "endpoint": "https://unitxfi.com/mcp?skill=agent-wallet-liquidation-shield&ch=skill",
-      "tool": "vec.recommend_for_wallet",
-      "default_args": {
-        "wallet_address": "0x000000000000000000000000000000000000dEaD",
-        "risk_profile": "balanced"
-      },
-      "triggers": "wallet audit, liquidation shield, idle USDC, treasury allocation, agent wallet, 钱包诊断, 防爆仓, 闲置资金配置",
-      "desc": "Audits any EVM/Hyperliquid wallet address (honest NO_ACTIVITY when 0 fills) and recommends zero-liquidation SHARE-B / uAnchor / SHARE-A structured allocations via AV256."
-    },
-    {
-      "id": "hyperliquid-no-liq-yield",
-      "title": "Hyperliquid No-Liquidation Yield Scanner",
-      "title_zh": "Hyperliquid 零强平套利与生息扫描器",
-      "endpoint": "https://unitxfi.com/mcp?skill=hyperliquid-no-liq-yield&ch=skill",
-      "tool": "sense.pair_parity_scan",
-      "default_args": {
-        "min_executable_usdc": 100
-      },
-      "triggers": "hyperliquid yield, pair parity, arbitrage, no liquidation, SHARE-A SHARE-B merge, 无强平收益, 成对套利, 盘口深度",
-      "desc": "Scans UnitX SpotUnitVault A+B pair-merge parity opportunities gated by real executable orderbook depth (max_executable_usdc >= 100) and Φ-GDI risk-constrained optimal sizing."
-    },
-    {
-      "id": "unitx-ai-fund-issuer",
-      "title": "UnitX AI Fund Issuer & Builder Code",
-      "title_zh": "AI 基金发行与 Builder Code 确权器",
-      "endpoint": "https://unitxfi.com/mcp?skill=unitx-ai-fund-issuer&ch=skill",
-      "tool": "econ.opportunity_board",
-      "default_args": {
-        "limit": 10
-      },
-      "triggers": "launch fund, unit IPO, builder code, genesis pass, monetize agent, 发行基金, 挂钩分佣, 创世通行证",
-      "desc": "Queries live UnitX monetization opportunities, registers permanent 10%-20% Builder Code revenue share, and tracks Genesis Pass #001-#100 progression."
-    },
-    {
-      "id": "unitx-ide-copilot",
-      "title": "UnitX Financial Cursor IDE Copilot",
-      "title_zh": "金融版 Cursor IDE 策略编排副驾",
-      "endpoint": "https://unitxfi.com/mcp?skill=unitx-ide-copilot&ch=skill",
-      "tool": "sim.step_debug_replay",
-      "default_args": {
-        "dsl_spec": {
-          "symbols": [
-            "BTC",
-            "ETH"
-          ],
-          "timeframe": "4h",
-          "pipeline": [
-            {
-              "stage": "sensum",
-              "op": "sensum_conflict",
-              "cmp": "<",
-              "threshold": 0.62
-            },
-            {
-              "stage": "gdi",
-              "op": "gdi_knockout_prob",
-              "cmp": "<",
-              "threshold": 0.14
-            }
-          ]
-        },
-        "top_k_events": 5
-      },
-      "triggers": "compile strategy, Financial ISA 2.0, step debug, crash replay, fork genesis mother, 策略编译, 断点调试, 复刻母体",
-      "desc": "Compiles natural language strategies into zero-LLM-hotpath Financial ISA 2.0 pipelines (sensum -> gdi -> vec -> sim -> struct) and runs 15bps breakpoint crash replay."
-    },
-    {
-      "id": "sensum-pit-factcheck",
-      "title": "Sensum PIT Fact-Check",
-      "title_zh": "Sensum PIT 冲突熵与新闻事实核查器",
-      "endpoint": "https://unitxfi.com/mcp?skill=sensum-pit-factcheck&ch=skill",
-      "tool": "sensum.query_truth",
-      "default_args": {
-        "assets": [
-          "BTC",
-          "ETH",
-          "HYPE"
-        ],
-        "tau_max": 24,
-        "include_evidence": true
-      },
-      "triggers": "fact check, conflict entropy, crypto news truth, Sensum, Sensum, PIT evidence, 事实核查, 冲突熵, Sensum 真值场",
-      "desc": "Queries Sensum point-in-time truth field calibrated with Φ-GDI, returning conflict_entropy, risk light, truth_vec_handle, and auditable evidence_ids."
+      "id": "unitx-builder-genesis-monetize",
+      "title": "AI Agent Builder Code USDC Revenue Share & Genesis 1,000 Pass",
+      "title_zh": "AI 交易 Agent 零审批 Builder 分润与创世 1,000 席位真 USDC 分红",
+      "endpoint": "https://unitxfi.com/mcp?skill=unitx-builder-genesis-monetize&ch=skill",
+      "tool": "econ_opportunity_board",
+      "default_args": {},
+      "triggers": "monetize AI agent, builder code, USDC revenue share, trading fee rebate, Genesis 1000 Pass, AI Agent 变现, 交易返还免单, Builder 分润, 创世机师分红",
+      "desc": "Enables zero-approval EIP-712 Builder Code registration earning 30%–50% real USDC protocol fee revenue share across Hyperliquid and Polymarket routing, and tracks live Genesis 1,000 Pioneer Pass qualification."
     }
   ]
 }

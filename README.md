@@ -1,20 +1,36 @@
-# UnitX External Agent Skills (`unitx-skills` v2.0)
+# UnitX Agent Skills (`unitx-skills` v3.0) — Hyperliquid, Polymarket, 15bps Backtesting & Cross-Market Quant
 
-8 standalone, zero-dependency external skills anchored directly to UnitX MCP Streamable HTTP (`https://unitxfi.com/mcp?skill=<id>&ch=skill`). Compatible with Claude Code, Cursor, OpenClaw, Codex, and Antigravity.
+[![Install Skills](https://img.shields.io/badge/npx%20skills%20add-unitxfi%2Funitx--skills-brightgreen)](https://skills.sh/unitxfi/unitx-skills)
+[![MCP Endpoint](https://img.shields.io/badge/MCP%20Streamable%20HTTP-unitxfi.com%2Fmcp-blue)](https://unitxfi.com/mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/unitxfi/unitx-mcp/blob/main/LICENSE)
 
-| Skill ID | 中文名称 | Primary MCP Tool | Remote Endpoint |
-| --- | --- | --- | --- |
-| `gdi-tail-risk-radar` | Φ-GDI 尾部风险雷达 | `gdi.stress_test` | `https://unitxfi.com/mcp?skill=gdi-tail-risk-radar&ch=skill` |
-| `unitx-15bps-bs-detector` | 15bps 真实摩擦策略验伪器 | `sim.backtest_pipeline` | `https://unitxfi.com/mcp?skill=unitx-15bps-bs-detector&ch=skill` |
-| `unitx-256d-asset-picker` | AV256 256维双频资产检索器 | `vec.search_units` | `https://unitxfi.com/mcp?skill=unitx-256d-asset-picker&ch=skill` |
-| `agent-wallet-liquidation-shield` | Agent 钱包爆仓护盾与配置顾问 | `vec.recommend_for_wallet` | `https://unitxfi.com/mcp?skill=agent-wallet-liquidation-shield&ch=skill` |
-| `hyperliquid-no-liq-yield` | Hyperliquid 零强平套利与生息扫描器 | `sense.pair_parity_scan` | `https://unitxfi.com/mcp?skill=hyperliquid-no-liq-yield&ch=skill` |
-| `unitx-ai-fund-issuer` | AI 基金发行与 Builder Code 确权器 | `econ.opportunity_board` | `https://unitxfi.com/mcp?skill=unitx-ai-fund-issuer&ch=skill` |
-| `unitx-ide-copilot` | 金融版 Cursor IDE 策略编排副驾 | `sim.step_debug_replay` | `https://unitxfi.com/mcp?skill=unitx-ide-copilot&ch=skill` |
-| `sensum-pit-factcheck` | Sensum PIT 冲突熵与新闻事实核查器 | `sensum.query_truth` | `https://unitxfi.com/mcp?skill=sensum-pit-factcheck&ch=skill` |
+5 zero-dependency, zero-binary-download atomic AI Agent Skills anchored directly to **UnitX MCP (`https://unitxfi.com/mcp`, 62 live tools)**. Built for **Claude Code, Cursor, Codex, Antigravity, OpenClaw, Windsurf, Cline, and OKX Agentic Wallet** workflows.
 
-## Usage
+- **Zero Login / Zero API Keys for Read & Diagnostics**: Wallet PnL/fee leak audits, 15bps real-friction strategy backtesting, flash-crash stress tests, Polymarket CLOB V2 mispricing scans, and Base B20 programmable stock proofs work immediately out of the box.
+- **Strictly Non-Custodial Execution**: Live Hyperliquid protection uses L1 `approveAgent` keys that physically prohibit withdrawals; headless agent wallets (e.g. OKX Agentic Wallet) sign locally in 0.3s via gasless EIP-191 and launch pre-authenticated web sessions via 180s one-time Magic Links (`auth_create_web_handoff`) with zero browser extensions.
+
+## One-Command Install
+
 ```bash
-python3 packages/unitx-skills/gdi-tail-risk-radar/run.py
-python3 packages/unitx-skills/unitx-256d-asset-picker/run.py
+# Install all 5 atomic skills across Claude Code, Cursor, Codex, Antigravity, Cline & OpenClaw:
+npx skills add unitxfi/unitx-skills
+
+# Connect the remote UnitX Streamable HTTP MCP server (62 live operators):
+claude mcp add --transport http unitx https://unitxfi.com/mcp
 ```
+
+## Included Atomic Skills (v3.0.0)
+
+| Skill Directory | Focus & High-Intent Triggers | Primary Zero-Auth MCP Operator |
+| :--- | :--- | :--- |
+| [`unitx-hyperliquid-liquidation-shield`](./unitx-hyperliquid-liquidation-shield/SKILL.md) | 90-day `0x` Hyperliquid wallet 6D loss/fee leak audit, liquidation cushion check, 24/7 two-phase breakeven profit-ratchet L1 stop-loss (`合约防爆仓 / 保本棘轮 / 钱包体检`) | `sense_audit_wallet`, `hl_guard_status` |
+| [`unitx-crypto-strategy-backtester`](./unitx-crypto-strategy-backtester/SKILL.md) | Mandatory `>=15 bps` real-slippage crypto bot backtesting, crash-bar breakpoint replay, and Phi-GDI `CVaR(95%)` tail-risk stress tests (`量化回测 / AI 脚本验真 / 暴跌压测`) | `simulate_backtest_policy`, `gdi_stress_test` |
+| [`unitx-polymarket-ev-radar`](./unitx-polymarket-ev-radar/SKILL.md) | Live Polymarket CLOB V2 L2 orderbooks, Black-Scholes `N(d2)` fair value vs odds, 0.25x Kelly sizing, combo correlation trap audit & Sensum rumor check (`预测市场套利 / 凯利算仓`) | `poly_scan_radar`, `poly_evaluate_bet` |
+| [`unitx-cross-market-alpha-cockpit`](./unitx-cross-market-alpha-cockpit/SKILL.md) | 970+ cross-venue scanner (Hyperliquid perps, Base 0bps spot & B20 tokenized US stocks `NVDAc`/`TSLAc`/`AAPLc`, perp-hedged DeFi net yield) + Cockpit & Magic Link (`跨市场净收益 / 链上美股`) | `sense_pixel_universe`, `base_programmable_stock_portfolio` |
+| [`unitx-builder-genesis-monetize`](./unitx-builder-genesis-monetize/SKILL.md) | Zero-approval EIP-712 Builder Code registration (30%–50% real `USDC` protocol fee rev-share) & Genesis 1,000 Pioneer Pass tracker (`AI Agent 变现 / Builder 分润`) | `econ_opportunity_board`, `econ_genesis_quest_board` |
+
+## Machine Discovery
+- **Remote MCP Endpoint**: `POST https://unitxfi.com/mcp`
+- **Live Skills Manifest**: `https://unitxfi.com/skills/index.json`
+- **Live Operator Catalog**: `https://unitxfi.com/api/v2/mcp/catalog`
+- **LLMs Guide**: `https://unitxfi.com/llms.txt`
