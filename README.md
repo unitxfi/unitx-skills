@@ -1,10 +1,12 @@
+> **[⚡ Open UnitX Live Cockpit (Zero Install) → `https://unitxfi.com/app/#/cockpit?ch=github-skills`](https://unitxfi.com/app/#/cockpit?ch=github-skills)**
+
 # UnitX Agent Skills (`unitx-skills` v3.0) — Hyperliquid, Polymarket, 15bps Backtesting & Cross-Market Quant
 
 [![Install Skills](https://img.shields.io/badge/npx%20skills%20add-unitxfi%2Funitx--skills-brightgreen)](https://skills.sh/unitxfi/unitx-skills)
 [![MCP Endpoint](https://img.shields.io/badge/MCP%20Streamable%20HTTP-unitxfi.com%2Fmcp-blue)](https://unitxfi.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/unitxfi/unitx-mcp/blob/main/LICENSE)
 
-5 zero-dependency, zero-binary-download atomic AI Agent Skills anchored directly to **UnitX MCP (`https://unitxfi.com/mcp`, 62 live tools)**. Built for **Claude Code, Cursor, Codex, Antigravity, OpenClaw, Windsurf, Cline, and OKX Agentic Wallet** workflows.
+5 zero-dependency, zero-binary-download atomic AI Agent Skills anchored directly to **UnitX MCP (`https://unitxfi.com/mcp`, 66 live tools)**. Built for **Claude Code, Cursor, Codex, Antigravity, OpenClaw, Windsurf, Cline, and OKX Agentic Wallet** workflows.
 
 - **Zero Login / Zero API Keys for Read & Diagnostics**: Wallet PnL/fee leak audits, 15bps real-friction strategy backtesting, flash-crash stress tests, Polymarket CLOB V2 mispricing scans, and Base B20 programmable stock proofs work immediately out of the box.
 - **Strictly Non-Custodial Execution**: Live Hyperliquid protection uses L1 `approveAgent` keys that physically prohibit withdrawals; headless agent wallets (e.g. OKX Agentic Wallet) sign locally in 0.3s via gasless EIP-191 and launch pre-authenticated web sessions via 180s one-time Magic Links (`auth_create_web_handoff`) with zero browser extensions.
@@ -15,7 +17,7 @@
 # Install all 5 atomic skills across Claude Code, Cursor, Codex, Antigravity, Cline & OpenClaw:
 npx skills add unitxfi/unitx-skills
 
-# Connect the remote UnitX Streamable HTTP MCP server (62 live operators):
+# Connect the remote UnitX Streamable HTTP MCP server (66 live operators):
 claude mcp add --transport http unitx https://unitxfi.com/mcp
 ```
 
@@ -39,3 +41,5 @@ claude mcp add --transport http unitx https://unitxfi.com/mcp
 - **Open-Source Split-Zone Python Runner (`unitx-fastbrain`)**: https://github.com/unitxfi/unitx-fastbrain
 - **20-Scenario Crypto Flash Crash & DeFi Depeg Benchmark Dataset**: https://huggingface.co/datasets/UnitX/crypto-20-flash-crash-benchmark
 - **15bps Real-Friction AI Trading Policy & Provenance Ledger**: https://huggingface.co/datasets/UnitX/llm-live-trading-arena-ledger
+
+- **`unitx-python-strategy-ide-verifier`**: Zero-DSL Python `on_tick(ctx)` L1/L2/L3 `15bps` strategy verifier with autonomous `fix_hint` self-healing and Tokyo `2ms` Cloud / Local Box launch.
