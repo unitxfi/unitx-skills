@@ -1,6 +1,6 @@
 ---
 name: unitx-python-strategy-ide-verifier
-description: Compile, fuzz-test, and backtest arbitrary pure-compute Python trading strategies (`def on_tick(ctx) -> list[Intent]`) with ZERO DSL restrictions through UnitX's 3-stage Quant IDE Verifier (L1 static lookahead trap check, L2 6-frame toxic market fuzz, L3 live Hyperliquid L1 candles under mandatory 15bps real friction), self-heal code via `fix_hint`, and deploy to 0-byte-upload `unitx-fastbrain` Local Box or 72h free Tokyo 2ms Cloud Box.
+description: Compile, fuzz-test, and backtest arbitrary pure-compute Python trading strategies (`def on_tick(ctx) -> list[Intent]`) with ZERO DSL restrictions through UnitX's 3-stage Quant IDE Verifier (L1 static lookahead trap check, L2 6-frame toxic market fuzz, L3 live Hyperliquid L1 candles under mandatory 15bps real friction), self-heal code via `fix_hint`, and deploy to 0-byte-upload `unitx-fastbrain` Local Box or 72h free UnitX Ultra-Low-Latency Cloud Box.
 ---
 
 # UnitX Zero-DSL Python Quant IDE Verifier & Dual-Box Skill
@@ -21,5 +21,5 @@ Use this skill whenever the user asks to **write, debug, verify, or deploy a Pyt
    - If `gate_passed == false`, read `failed_stage`, `failed_bar`, and `fix_hint`, patch the Python code automatically, and re-run `strategy_verify_logic` until all 3 stages pass.
 4. **Render 5-Line Physical Risk Envelope & Dual-Box Launch (`unitx_open_cockpit`)**:
    - Call `unitx_open_cockpit` to present the `code_sha256`-bound **5-Line Policy Envelope Card** and offer:
-     - **Cloud Box**: 1-click headless wallet signing into **UnitX Tokyo `2ms` Edge Node (72h Free Trial)** at `https://unitxfi.com/app/#/cockpit?ch=skill-ide-verifier`;
+     - **Cloud Box**: 1-click headless wallet signing into **UnitX Ultra-Low-Latency Cloud Node (72h Free Trial)** at `https://unitxfi.com/app/#/cockpit?ch=skill-ide-verifier`;
      - **Local Box (Zero Source Upload)**: `pip install -U unitx-fastbrain && unitx-fastbrain verify ./my_strategy.py`.

@@ -42,4 +42,4 @@ claude mcp add --transport http unitx https://unitxfi.com/mcp
 - **20-Scenario Crypto Flash Crash & DeFi Depeg Benchmark Dataset**: https://huggingface.co/datasets/UnitX/crypto-20-flash-crash-benchmark
 - **15bps Real-Friction AI Trading Policy & Provenance Ledger**: https://huggingface.co/datasets/UnitX/llm-live-trading-arena-ledger
 
-- **`unitx-python-strategy-ide-verifier`**: Zero-DSL Python `on_tick(ctx)` L1/L2/L3 `15bps` strategy verifier with autonomous `fix_hint` self-healing and Tokyo `2ms` Cloud / Local Box launch.
+- **`unitx-python-strategy-ide-verifier`**: Zero-DSL Python `on_tick(ctx)` L1/L2/L3 `15bps` strategy verifier with autonomous `fix_hint` self-healing and UnitX Ultra-Low-Latency Cloud / Local Box launch.
